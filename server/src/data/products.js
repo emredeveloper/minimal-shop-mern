@@ -2,11 +2,11 @@ module.exports = [
   {
     name: 'Minimalist Sneakers',
     description:
-      'Hafif yapısı ve nefes alan kumaşı ile günlük kullanım için ideal spor ayakkabı.',
+      'Featherweight running shoes with breathable knit upper perfect for everyday wear.',
     image:
       'https://images.unsplash.com/photo-1528701800489-20be3c06084f?auto=format&fit=crop&w=800&q=80',
     brand: 'Stride',
-    category: 'Ayakkabı',
+    category: 'Shoes',
     price: 1499,
     inStock: true,
     rating: 4.5,
@@ -15,24 +15,24 @@ module.exports = [
   {
     name: 'Canvas Tote Bag',
     description:
-      'Geniş iç hacim ve güçlendirilmiş saplar ile günlük taşıma ihtiyaçları için şık çözüm.',
+      'Spacious cotton tote with reinforced handles that keeps daily essentials tidy.',
     image:
       'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80',
     brand: 'Urban Carry',
-    category: 'Çanta',
+    category: 'Bags',
     price: 699,
     inStock: true,
     rating: 4.3,
     numReviews: 42,
   },
   {
-    name: 'Vintage Kol Saati',
+    name: 'Vintage Mechanical Watch',
     description:
-      'Paslanmaz çelik kasa ve deri kordonu ile zarif tasarıma sahip mekanik kol saati.',
+      'Stainless steel case paired with a leather strap for a timeless vintage look.',
     image:
       'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80',
     brand: 'Chrono',
-    category: 'Aksesuar',
+    category: 'Accessories',
     price: 2499,
     inStock: true,
     rating: 4.8,
@@ -41,24 +41,24 @@ module.exports = [
   {
     name: 'Premium Hoodie',
     description:
-      'Organik pamuk karışımından üretilen, içi yumuşak astarlı oversize hoodie.',
+      'Oversized hoodie spun from organic cotton blend with brushed interior lining.',
     image:
       'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80',
     brand: 'Northwind',
-    category: 'Giyim',
+    category: 'Apparel',
     price: 899,
     inStock: true,
     rating: 4.6,
     numReviews: 73,
   },
   {
-    name: 'Akıllı Masa Lambası',
+    name: 'Smart Desk Lamp',
     description:
-      'Dokunmatik kontrolleri ve kablosuz şarj ünitesi ile çok amaçlı masa lambası.',
+      'Multi-purpose touch lamp featuring warm dimming and a built-in wireless charger.',
     image:
       'https://images.unsplash.com/photo-1505691723518-36a5ac3be353?auto=format&fit=crop&w=800&q=80',
     brand: 'Lumos',
-    category: 'Dekorasyon',
+    category: 'Home Decor',
     price: 1099,
     inStock: true,
     rating: 4.4,

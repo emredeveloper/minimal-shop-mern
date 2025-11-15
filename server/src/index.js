@@ -14,7 +14,7 @@ app.use(cors());
 app.use(express.json());
 
 app.get('/', (_req, res) => {
-  res.json({ message: 'MERN e-commerce API hazır 🚀' });
+  res.json({ message: 'MERN e-commerce API ready.' });
 });
 
 app.use('/api/products', productRoutes);
@@ -24,7 +24,7 @@ const seedProducts = async () => {
   const count = await Product.countDocuments();
   if (!count) {
     await Product.insertMany(productSeed);
-    console.log('Örnek ürünler eklendi.');
+    console.log('Sample products inserted.');
   }
 };
 
@@ -33,7 +33,7 @@ const start = async () => {
   await seedProducts();
 
   app.listen(PORT, () => {
-    console.log(`Sunucu http://localhost:${PORT} adresinde çalışıyor`);
+    console.log(`Server listening at http://localhost:${PORT}`);
   });
 };
 

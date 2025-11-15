@@ -16,6 +16,8 @@ import ProductCard from './components/ProductCard';
 import { fetchProducts, submitOrder } from './api';
 import type { CartItem, CustomerInfo, Product } from './types';
 
+const formatPrice = (value: number) => `\u20BA${value.toLocaleString('en-US')}`;
+
 function App() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -38,7 +40,7 @@ function App() {
         const data = await fetchProducts();
         setProducts(data);
       } catch (err) {
-        setError('Ürünler yüklenirken bir hata oluştu.');
+        setError('Failed to load products.');
       } finally {
         setLoading(false);
       }
@@ -103,7 +105,7 @@ function App() {
     if (!cartItems.length) {
       setOrderFeedback({
         variant: 'danger',
-        message: 'Sepete ürün eklemeden sipariş oluşturamazsınız.',
+        message: 'Add at least one product before placing an order.',
       });
       return;
     }
@@ -119,7 +121,7 @@ function App() {
       });
       setOrderFeedback({
         variant: 'success',
-        message: 'Siparişiniz başarıyla oluşturuldu! 🎉',
+        message: 'Your order has been placed successfully!',
       });
       setCartItems([]);
       setCustomer({ name: '', email: '', address: '' });
@@ -127,7 +129,7 @@ function App() {
     } catch (err) {
       setOrderFeedback({
         variant: 'danger',
-        message: 'Sipariş oluşturulurken bir hata oluştu.',
+        message: 'Something went wrong while creating your order.',
       });
     }
   };
@@ -143,7 +145,7 @@ function App() {
           className="ms-auto position-relative"
           onClick={() => setShowCart(true)}
         >
-          Sepet
+          Cart
           <Badge bg="danger" className="ms-2">
             {cartItems.reduce((sum, item) => sum + item.qty, 0)}
           </Badge>
@@ -152,9 +154,9 @@ function App() {
 
       <div className="hero-section text-center text-white">
         <Container className="py-5">
-          <h1 className="display-5 fw-bold">Şık & Minimal E-Ticaret</h1>
+          <h1 className="display-5 fw-bold">Sleek & Minimal Commerce</h1>
           <p className="lead">
-            Bootstrap ile hazırlanmış modern arayüzde ürünleri keşfedin.
+            Discover curated items presented with a clean Bootstrap interface.
           </p>
         </Container>
       </div>
@@ -173,7 +175,7 @@ function App() {
         {loading && (
           <div className="text-center my-5">
             <Spinner animation="border" role="status" />
-            <p className="mt-3">Ürünler yükleniyor...</p>
+            <p className="mt-3">Loading products...</p>
           </div>
         )}
 
@@ -200,11 +202,11 @@ function App() {
         onHide={() => setShowCart(false)}
       >
         <Offcanvas.Header closeButton>
-          <Offcanvas.Title>Sepetiniz</Offcanvas.Title>
+          <Offcanvas.Title>Your Cart</Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body>
           {!cartItems.length ? (
-            <p>Sepetiniz boş.</p>
+            <p>Your cart is empty.</p>
           ) : (
             <>
               <ListGroup className="mb-4">
@@ -221,7 +223,7 @@ function App() {
                     <div className="flex-grow-1">
                       <h6 className="mb-1">{item.product.name}</h6>
                       <small className="text-muted">
-                        ₺{item.product.price.toLocaleString('tr-TR')}
+                        {formatPrice(item.product.price)}
                       </small>
                     </div>
                     <div className="d-flex align-items-center gap-2">
@@ -246,45 +248,43 @@ function App() {
                       className="text-danger text-decoration-none"
                       onClick={() => handleRemoveItem(item.product._id)}
                     >
-                      Sil
+                      Remove
                     </Button>
                   </ListGroup.Item>
                 ))}
               </ListGroup>
 
               <div className="d-flex justify-content-between mb-4">
-                <span className="fw-semibold">Toplam:</span>
-                <span className="fs-5">
-                  ₺{cartTotal.toLocaleString('tr-TR')}
-                </span>
+                <span className="fw-semibold">Total:</span>
+                <span className="fs-5">{formatPrice(cartTotal)}</span>
               </div>
 
               <Form onSubmit={handleSubmitOrder}>
                 <Form.Group className="mb-3">
-                  <Form.Label>Ad Soyad</Form.Label>
+                  <Form.Label>Full Name</Form.Label>
                   <Form.Control
                     value={customer.name}
                     onChange={(e) =>
                       handleCustomerChange('name', e.currentTarget.value)
                     }
-                    placeholder="Örn. Cem Eren"
+                    placeholder="e.g. Jane Doe"
                     required
                   />
                 </Form.Group>
                 <Form.Group className="mb-3">
-                  <Form.Label>E-posta</Form.Label>
+                  <Form.Label>Email</Form.Label>
                   <Form.Control
                     type="email"
                     value={customer.email}
                     onChange={(e) =>
                       handleCustomerChange('email', e.currentTarget.value)
                     }
-                    placeholder="mail@ornek.com"
+                    placeholder="name@example.com"
                     required
                   />
                 </Form.Group>
                 <Form.Group className="mb-4">
-                  <Form.Label>Adres</Form.Label>
+                  <Form.Label>Address</Form.Label>
                   <Form.Control
                     as="textarea"
                     rows={3}
@@ -292,12 +292,12 @@ function App() {
                     onChange={(e) =>
                       handleCustomerChange('address', e.currentTarget.value)
                     }
-                    placeholder="Teslimat adresi"
+                    placeholder="Shipping address"
                     required
                   />
                 </Form.Group>
                 <Button type="submit" className="w-100" disabled={!cartItems.length}>
-                  Siparişi Tamamla
+                  Place Order
                 </Button>
               </Form>
             </>

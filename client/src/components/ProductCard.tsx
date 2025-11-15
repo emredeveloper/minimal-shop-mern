@@ -6,6 +6,8 @@ type ProductCardProps = {
   onAddToCart: (product: Product) => void;
 };
 
+const formatPrice = (value: number) => `\u20BA${value.toLocaleString('en-US')}`;
+
 const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
   return (
     <Card className="h-100 shadow-sm product-card">
@@ -22,9 +24,9 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
         </div>
         <div className="mt-auto d-flex align-items-center justify-content-between">
           <span className="fs-5 fw-semibold">
-            ₺{product.price.toLocaleString('tr-TR')}
+            {formatPrice(product.price)}
           </span>
-          <Button onClick={() => onAddToCart(product)}>Sepete Ekle</Button>
+          <Button onClick={() => onAddToCart(product)}>Add to Cart</Button>
         </div>
       </Card.Body>
     </Card>
